@@ -63,3 +63,13 @@ npm test
 
 Uses the built-in Node test runner, no test framework dependency. The
 suite runs against an in-memory SQLite database.
+
+Tests are written to be falsifiable, not tautological. The integration
+suite (test/app.test.js) drives the real HTTP layer end to end: a
+request with no API key must come back 401, a javascript: URL must
+come back 400, a redirect must actually increment the click counter
+checked by a follow-up request. If any of that behavior regresses,
+the test fails on the specific claim, not on "the server didn't
+crash." The rate limiter and URL validator are also tested directly
+against edge cases (missing fields, path-separator injection attempts
+in codes, burst-then-deny timing) in isolation from the HTTP layer.
