@@ -8,6 +8,7 @@ export function rateLimit({ ratePerSecond = 5, burst = 20 } = {}) {
     const now = Date.now();
     let bucket = buckets.get(ip);
     if (!bucket) {
+      // first request from this ip
       bucket = { tokens: burst, last: now };
       buckets.set(ip, bucket);
     }
@@ -28,7 +29,7 @@ export function rateLimit({ ratePerSecond = 5, burst = 20 } = {}) {
       if (bucket.last < cutoff) buckets.delete(ip);
     }
   }, 5 * 60 * 1000);
-  sweepInterval.unref();
+  sweepInterval.unref(); // don't block shutdown
 
   return function rateLimitMiddleware(req, res, next) {
     if (!take(req.ip)) {

@@ -11,6 +11,7 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
   .filter(Boolean);
 
 if (!API_KEY) {
+  // no default, fail loud
   console.error('API_KEY environment variable is required');
   process.exit(1);
 }

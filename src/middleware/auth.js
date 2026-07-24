@@ -8,7 +8,7 @@ function safeEqual(a, b) {
     timingSafeEqual(bufA, bufA);
     return false;
   }
-  return timingSafeEqual(bufA, bufB);
+  return timingSafeEqual(bufA, bufB); // constant time
 }
 
 export function requireApiKey(apiKey) {

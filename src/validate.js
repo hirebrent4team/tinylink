@@ -17,6 +17,7 @@ export function validateTargetUrl(input) {
   }
 
   if (!ALLOWED_PROTOCOLS.has(parsed.protocol)) {
+    // blocks javascript:, data:, etc.
     return { ok: false, error: 'url must use http or https' };
   }
 
