@@ -3,6 +3,9 @@
 A URL shortener REST API. Node.js, Express, SQLite (better-sqlite3), no
 framework magic.
 
+[tinylink-web](https://github.com/hirebrent4team/tinylink-web) is a
+React admin UI that talks to this API.
+
 ## Running it
 
 ```
@@ -73,3 +76,12 @@ the test fails on the specific claim, not on "the server didn't
 crash." The rate limiter and URL validator are also tested directly
 against edge cases (missing fields, path-separator injection attempts
 in codes, burst-then-deny timing) in isolation from the HTTP layer.
+
+## Other projects in this portfolio
+
+- [ratelimit](https://github.com/hirebrent4team/ratelimit) - Go. Rate limiting middleware library, token bucket and sliding window.
+- [tinylink-web](https://github.com/hirebrent4team/tinylink-web) - React/TypeScript/Vite. Admin UI for the tinylink API.
+- [disc-shard](https://github.com/hirebrent4team/disc-shard) - Rust. CSV and JSON data wrangling CLI.
+- [k8s-terraform-demo](https://github.com/hirebrent4team/k8s-terraform-demo) - Terraform/Helm/Kubernetes. Terraform-managed Helm release, tested on an ephemeral cluster.
+- [customer-churn-ml](https://github.com/hirebrent4team/customer-churn-ml) - Python/scikit-learn. Churn prediction pipeline with a reproducible train and predict CLI.
+- [local-rag](https://github.com/hirebrent4team/local-rag) - Python. Retrieval-augmented generation pipeline that runs entirely offline.
